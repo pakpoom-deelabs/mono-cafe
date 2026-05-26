@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mono Cafe — Precision. Taste. Space.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #090909;
+      --paper:  #f5f4f0;
+      --chalk:  #f0efeb;
+      --ash:    #c8c7c2;
+      --smoke:  #6e6e68;
+      --coal:   #1e1e1b;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'Space Grotesk', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 10px; height: 10px;
+      background: var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-radius 0.25s ease;
+      mix-blend-mode: difference;
+    }
+    #cursor.hover {
+      width: 36px; height: 36px;
+      background: var(--paper);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 28px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: difference;
+    }
+    .nav-logo {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      display: grid;
+      grid-template-columns: 48% 52%;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 56px;
+      padding-top: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-ghost {
+      position: absolute;
+      top: 50%;
+      left: -0.05em;
+      transform: translateY(-52%);
+      font-family: var(--serif);
+      font-size: clamp(220px, 32vw, 420px);
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-counter {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-counter::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--smoke);
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(52px, 6.5vw, 88px);
+      font-weight: 900;
+      line-height: 0.92;
+      color: #fff;
+      letter-spacing: -0.025em;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-headline .dim { color: var(--smoke); font-style: italic; font-weight: 400; }
+
+    .hero-rule {
+      margin: 48px 0;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tagline {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--smoke);
+      max-width: 240px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .hero-cta-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .hero-cta-line {
+      width: 80px;
+      height: 1px;
+      background: #fff;
+      position: relative;
+      transition: width 0.4s ease;
+    }
+    .hero-cta:hover .hero-cta-line { width: 120px; }
+    .hero-cta-line::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px;
+      width: 7px; height: 7px;
+      border-right: 1px solid #fff;
+      border-top: 1px solid #fff;
+      transform: rotate(45deg);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%);
+      transform: scale(1.02);
+      transition: transform 9s ease;
+    }
+    .hero-right:hover img { transform: scale(1.06); }
+
+    .hero-scroll-tag {
+      position: absolute;
+      bottom: 48px; right: 40px;
+      writing-mode: vertical-rl;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-scroll-tag::after {
+      content: '';
+      width: 1px;
+      height: 56px;
+      background: rgba(255,255,255,0.4);
+      animation: tickDown 2.2s ease-in-out infinite;
+      transform-origin: top;
+    }
+    @keyframes tickDown {
+      0%   { transform: scaleY(0); opacity: 0; transform-origin: top; }
+      45%  { transform: scaleY(1); opacity: 1; transform-origin: top; }
+      50%  { transform: scaleY(1); opacity: 1; transform-origin: bottom; }
+      95%  { transform: scaleY(0); opacity: 0; transform-origin: bottom; }
+      100% { transform: scaleY(0); opacity: 0; transform-origin: top; }
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--ink);
+      overflow: hidden;
+      padding: 18px 0;
+      border-top: 1px solid var(--coal);
+      border-bottom: 1px solid var(--coal);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: tickerScroll 28s linear infinite;
+      width: max-content;
+    }
+    .ticker-track span {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      padding: 0 40px;
+    }
+    .ticker-track span.dot {
+      color: rgba(255,255,255,0.15);
+      padding: 0;
+    }
+    @keyframes tickerScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      background: var(--ink);
+      padding: 140px 56px 120px;
+    }
+    .manifesto-inner {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 80px;
+    }
+    .m-label { padding-top: 6px; }
+    .sec-num {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--smoke);
+      margin-bottom: 6px;
+    }
+    .sec-name {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+    .manifesto-quote {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.8vw, 52px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 64px;
+    }
+    .manifesto-quote strong {
+      font-style: normal;
+      font-weight: 900;
+    }
+    .manifesto-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .manifesto-body p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--smoke);
+    }
+    .manifesto-body a {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 2px;
+      display: inline-block;
+      margin-top: 24px;
+    }
+
+    /* ── FEATURE SPLIT ── */
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .feature-img {
+      overflow: hidden;
+      min-height: 560px;
+    }
+    .feature-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+    .feature-img:hover img { transform: scale(1.04); filter: grayscale(0%); }
+
+    .feature-content {
+      background: var(--chalk);
+      padding: 80px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feature-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .feature-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--smoke); display: block; }
+    .feature-eyebrow span { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--smoke); }
+    .feature-heading {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+    .feature-body {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--coal);
+      margin-bottom: 44px;
+    }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 30px;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background 0.3s ease;
+    }
+    .btn-solid:hover { background: var(--coal); }
+    .arr {
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      position: relative;
+    }
+    .arr::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px;
+      width: 6px; height: 6px;
+      border-right: 1px solid currentColor;
+      border-top: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    /* ── MENU ── */
+    .menu { padding: 120px 56px; background: var(--paper); }
+    .menu-header {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: 72px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .menu-title {
+      font-family: var(--serif);
+      font-size: clamp(56px, 7vw, 96px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+    }
+    .menu-note {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--smoke);
+      max-width: 260px;
+      text-align: right;
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 80px;
+    }
+    .menu-cat { margin-bottom: 64px; }
+    .menu-cat-label {
+      font-size: 9px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ash);
+    }
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--chalk);
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .mname {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .mdesc {
+      font-size: 11px;
+      color: var(--smoke);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+    .mprice {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--smoke);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      margin-left: 20px;
+    }
+
+    /* ── SPACE ── */
+    .space { padding: 0 56px 120px; }
+    .space-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 80px 0 56px;
+      border-top: 1px solid var(--ash);
+    }
+    .space-title {
+      font-family: var(--serif);
+      font-size: clamp(52px, 6.5vw, 84px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+    }
+    .space-right {
+      text-align: right;
+      max-width: 320px;
+    }
+    .space-right p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--coal);
+      margin-bottom: 20px;
+    }
+    .space-right span {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--smoke);
+    }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: 260px 240px;
+      gap: 6px;
+    }
+    .sg { overflow: hidden; }
+    .sg.tall { grid-row: span 2; }
+    .sg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .sg:hover img { transform: scale(1.06); filter: grayscale(0%); }
+
+    /* ── VISIT ── */
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--ink);
+    }
+    .visit-img {
+      overflow: hidden;
+      min-height: 640px;
+      position: relative;
+    }
+    .visit-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%) brightness(0.75);
+    }
+    .visit-img-tag {
+      position: absolute;
+      bottom: 40px; left: 40px;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .visit-content {
+      padding: 100px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .visit-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 48px;
+    }
+    .visit-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.5vw, 72px);
+      font-weight: 900;
+      line-height: 0.92;
+      color: #fff;
+      letter-spacing: -0.025em;
+      margin-bottom: 60px;
+    }
+    .visit-title em { font-style: italic; font-weight: 400; color: var(--smoke); }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 32px;
+      margin-bottom: 60px;
+    }
+    .vd-label {
+      font-size: 9px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 8px;
+    }
+    .vd-val {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #fff;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.04); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--coal);
+      padding: 52px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .f-logo {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .f-copy {
+      font-size: 11px;
+      color: var(--smoke);
+      letter-spacing: 0.04em;
+    }
+    .f-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .f-links a {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .f-links a:hover { color: #fff; }
+
+    /* ── REVEAL ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+    .rv-l { opacity: 0; transform: translateX(-32px); transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1); }
+    .rv-l.in { opacity: 1; transform: translateX(0); }
+
+    /* ── RESPONSIVE TWEAKS ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; height: auto; }
+      .hero-left { min-height: 80vh; }
+      .hero-right { min-height: 50vh; }
+      .manifesto-inner { grid-template-columns: 1fr; gap: 40px; }
+      .feature { grid-template-columns: 1fr; }
+      .menu-header { grid-template-columns: 1fr; gap: 20px; }
+      .menu-header .menu-note { text-align: left; }
+      .menu-columns { grid-template-columns: 1fr; }
+      .space-header { flex-direction: column; gap: 32px; align-items: flex-start; }
+      .space-right { text-align: left; }
+      .space-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .sg.tall { grid-row: span 1; }
+      .visit { grid-template-columns: 1fr; }
+      .visit-img { min-height: 380px; }
+      .visit-content { padding: 80px 40px; }
+      footer { flex-direction: column; gap: 28px; text-align: center; }
+      nav { padding: 24px 28px; }
+      .hero-left { padding: 100px 28px 60px; }
+      .manifesto { padding: 100px 28px 80px; }
+      .menu { padding: 80px 28px; }
+      .space { padding: 0 28px 80px; }
+      footer { padding: 48px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Mono</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#space">Space</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#visit">Order</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-ghost" aria-hidden="true">M</div>
+
+      <div class="hero-counter">01 &nbsp;/&nbsp; Origin</div>
+
+      <h1 class="hero-headline">
+        Where<br>
+        <span class="dim">silence</span><br>
+        meets<br>
+        craft.
+      </h1>
+
+      <div class="hero-rule"></div>
+
+      <div class="hero-foot">
+        <p class="hero-tagline">
+          A space conceived for clarity. The ritual of coffee, returned to its essence.
+        </p>
+        <a href="#visit" class="hero-cta">
+          <span class="hero-cta-label">Reserve a seat</span>
+          <span class="hero-cta-line"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=960&h=1080&fit=crop&q=80"
+        alt="Mono Cafe — coffee craft"
+        loading="eager"
+      >
+      <div class="hero-scroll-tag">Scroll</div>
+    </div>
+  </section>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Mono Cafe</span><span class="dot">·</span>
+      <span>Single Origin</span><span class="dot">·</span>
+      <span>Precision Brewing</span><span class="dot">·</span>
+      <span>Est. 2024</span><span class="dot">·</span>
+      <span>New York</span><span class="dot">·</span>
+      <span>Specialty Coffee</span><span class="dot">·</span>
+      <span>Minimal Design</span><span class="dot">·</span>
+      <span>Thoughtful Space</span><span class="dot">·</span>
+      <!-- duplicate for seamless loop -->
+      <span>Mono Cafe</span><span class="dot">·</span>
+      <span>Single Origin</span><span class="dot">·</span>
+      <span>Precision Brewing</span><span class="dot">·</span>
+      <span>Est. 2024</span><span class="dot">·</span>
+      <span>New York</span><span class="dot">·</span>
+      <span>Specialty Coffee</span><span class="dot">·</span>
+      <span>Minimal Design</span><span class="dot">·</span>
+      <span>Thoughtful Space</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- ── MANIFESTO ── -->
+  <section class="manifesto">
+    <div class="manifesto-inner">
+      <div class="m-label">
+        <span class="sec-num">01</span>
+        <span class="sec-name">Philosophy</span>
+      </div>
+      <div>
+        <p class="manifesto-quote rv">
+          "We believe a cup of coffee should demand
+          <strong>nothing</strong> of you — except your
+          complete attention."
+        </p>
+        <div class="manifesto-body rv">
+          <p>Every bean sourced. Every variable controlled. Every surface chosen with intent. Mono is not a shortcut — it is a commitment to the single, perfect thing.</p>
+          <p>
+            Our baristas are craftspeople. Our space is a sanctuary. And the coffee? It speaks for itself.
+            <a href="#menu">Explore the selection →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURE SPLIT ── -->
+  <section class="feature rv">
+    <div class="feature-img">
+      <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=780&h=900&fit=crop&q=80"
+        alt="Single origin pour over at Mono"
+      >
+    </div>
+    <div class="feature-content">
+      <div class="feature-eyebrow"><span>Signature Series</span></div>
+      <h2 class="feature-heading">The Art of the Single Origin</h2>
+      <p class="feature-body">
+        Mono's rotating single-origin program brings elevation-harvested micro-lots to your cup. Each month — one producer, one terroir, one expression. Brewed to its exacting ideal.
+      </p>
+      <a href="#menu" class="btn-solid">View current offering <span class="arr"></span></a>
+    </div>
+  </section>
+
+  <!-- ── MENU ── -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <div>
+        <span class="sec-num">02</span>
+        <span class="sec-name">Selection</span>
+      </div>
+      <h2 class="menu-title rv">The<br>Menu.</h2>
+      <p class="menu-note rv">Seasonal adjustments apply. All espresso served with still water. Alternative milks available on request.</p>
+    </div>
+
+    <div class="menu-columns">
+      <!-- Espresso -->
+      <div class="menu-cat rv">
+        <p class="menu-cat-label">Espresso</p>
+        <div class="menu-row">
+          <div><div class="mname">Ristretto</div><div class="mdesc">14g · 15ml · 28 sec</div></div>
+          <div class="mprice">$5</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Espresso</div><div class="mdesc">18g · 36ml · 27 sec</div></div>
+          <div class="mprice">$5</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Cortado</div><div class="mdesc">Equal parts espresso &amp; warm milk</div></div>
+          <div class="mprice">$6</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Flat White</div><div class="mdesc">Double ristretto, silken microfoam</div></div>
+          <div class="mprice">$7</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Americano</div><div class="mdesc">Long black, served 8oz</div></div>
+          <div class="mprice">$5</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="menu-cat rv" style="transition-delay:0.1s">
+        <p class="menu-cat-label">Filter</p>
+        <div class="menu-row">
+          <div><div class="mname">Pour Over</div><div class="mdesc">V60 · single origin · 5 min</div></div>
+          <div class="mprice">$9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Cold Brew</div><div class="mdesc">18-hour steep, served chilled</div></div>
+          <div class="mprice">$8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Aeropress</div><div class="mdesc">Inverted method, full immersion</div></div>
+          <div class="mprice">$8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Batch Brew</div><div class="mdesc">Rotating house blend, 8oz</div></div>
+          <div class="mprice">$5</div>
+        </div>
+      </div>
+
+      <!-- Milk Based -->
+      <div class="menu-cat rv" style="transition-delay:0.15s">
+        <p class="menu-cat-label">Milk Based</p>
+        <div class="menu-row">
+          <div><div class="mname">Latte</div><div class="mdesc">Double shot, steamed whole milk</div></div>
+          <div class="mprice">$7</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Cappuccino</div><div class="mdesc">6oz · classic layers</div></div>
+          <div class="mprice">$7</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Oat Latte</div><div class="mdesc">Oatly Barista, velvet texture</div></div>
+          <div class="mprice">$8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Gibraltar</div><div class="mdesc">5oz, espresso forward</div></div>
+          <div class="mprice">$6</div>
+        </div>
+      </div>
+
+      <!-- Kitchen -->
+      <div class="menu-cat rv" style="transition-delay:0.2s">
+        <p class="menu-cat-label">Kitchen</p>
+        <div class="menu-row">
+          <div><div class="mname">Sourdough Toast</div><div class="mdesc">Cultured butter, Maldon salt</div></div>
+          <div class="mprice">$6</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Almond Croissant</div><div class="mdesc">Twice-baked, frangipane</div></div>
+          <div class="mprice">$7</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Seasonal Tart</div><div class="mdesc">Rotates weekly — ask your barista</div></div>
+          <div class="mprice">$9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="mname">Dark Chocolate</div><div class="mdesc">72% Madagascan, single origin</div></div>
+          <div class="mprice">$4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE SPACE ── -->
+  <section class="space" id="space">
+    <div class="space-header">
+      <h2 class="space-title rv-l">The<br>Space.</h2>
+      <div class="space-right rv">
+        <p>Designed by Studio Null, the Mono interior is a study in materiality — raw concrete, blackened steel, hand-oiled oak. Each element stripped to its essence.</p>
+        <span>03 &nbsp;/&nbsp; Environment</span>
+      </div>
+    </div>
+    <div class="space-grid">
+      <div class="sg tall rv">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=640&h=820&fit=crop&q=80" alt="Mono cafe interior">
+      </div>
+      <div class="sg rv" style="transition-delay:0.08s">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=480&h=340&fit=crop&q=80" alt="Mono cafe counter">
+      </div>
+      <div class="sg rv" style="transition-delay:0.12s">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=480&h=340&fit=crop&q=80" alt="Mono cafe window light">
+      </div>
+      <div class="sg rv" style="transition-delay:0.16s">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=480&h=340&fit=crop&q=80" alt="Coffee pour">
+      </div>
+      <div class="sg rv" style="transition-delay:0.2s">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=480&h=340&fit=crop&q=80" alt="Mono table detail">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VISIT ── -->
+  <section class="visit" id="visit">
+    <div class="visit-img">
+      <img
+        src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=780&h=900&fit=crop&q=80"
+        alt="Mono barista at work"
+      >
+      <span class="visit-img-tag">Mono Cafe · New York</span>
+    </div>
+    <div class="visit-content">
+      <p class="visit-label">04 &nbsp;/&nbsp; Find Us</p>
+      <h2 class="visit-title rv">
+        Come.<br>
+        Stay<br>
+        <em>awhile.</em>
+      </h2>
+      <div class="visit-grid rv" style="transition-delay:0.12s">
+        <div>
+          <p class="vd-label">Location</p>
+          <p class="vd-val">12 Merchant Street<br>East Village, NY 10009</p>
+        </div>
+        <div>
+          <p class="vd-label">Hours</p>
+          <p class="vd-val">Mon–Fri 7am–7pm<br>Sat–Sun 8am–6pm</p>
+        </div>
+        <div>
+          <p class="vd-label">Reservations</p>
+          <p class="vd-val">Walk-in welcome<br>Table holds: 72 hrs</p>
+        </div>
+        <div>
+          <p class="vd-label">Contact</p>
+          <p class="vd-val">hello@monocafe.co<br>+1 212 555 0142</p>
+        </div>
+      </div>
+      <a href="#" class="btn-outline rv" style="transition-delay:0.2s">Book a table <span class="arr"></span></a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="f-logo">Mono Cafe</span>
+    <span class="f-copy">© 2024 Mono Cafe. All rights reserved.</span>
+    <ul class="f-links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    /* ── CURSOR ── */
+    const cur = document.getElementById('cursor');
+    let mx = -100, my = -100, cx = -100, cy = -100;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('hover'));
+    });
+    (function animateCursor() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      cur.style.left = cx + 'px';
+      cur.style.top  = cy + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+
+    /* ── REVEAL ON SCROLL ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.rv, .rv-l').forEach(el => io.observe(el));
+
+    /* ── TICKER PAUSE ON HOVER ── */
+    const track = document.querySelector('.ticker-track');
+    track.parentElement.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+    track.parentElement.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+
+    /* ── PARALLAX: hero ghost letter ── */
+    const ghost = document.querySelector('.hero-ghost');
+    if (ghost) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        ghost.style.transform = `translateY(calc(-52% + ${y * 0.18}px))`;
+      }, { passive: true });
+    }
+  </script>
+
+</body>
+</html>
